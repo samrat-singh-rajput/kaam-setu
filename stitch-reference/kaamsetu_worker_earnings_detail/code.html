@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Earnings Overview - KaamSetu Worker Portal</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#9bbdff",
+                      "outline": "#737783",
+                      "on-tertiary-fixed-variant": "#005227",
+                      "secondary-fixed": "#ffdbc8",
+                      "primary": "#00346f",
+                      "on-surface-variant": "#424751",
+                      "on-surface": "#191c21",
+                      "on-tertiary-container": "#69d187",
+                      "tertiary-fixed": "#8ff9aa",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#2e3036",
+                      "error-container": "#ffdad6",
+                      "surface": "#f9f9ff",
+                      "tertiary-container": "#00582a",
+                      "secondary": "#994700",
+                      "surface-bright": "#f9f9ff",
+                      "on-tertiary-fixed": "#00210c",
+                      "surface-container-highest": "#e2e2e9",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#abc7ff",
+                      "primary-container": "#004a99",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#d9d9e1",
+                      "tertiary-fixed-dim": "#73dc90",
+                      "surface-variant": "#e2e2e9",
+                      "on-error-container": "#93000a",
+                      "on-background": "#191c21",
+                      "on-secondary-fixed": "#321200",
+                      "surface-tint": "#255dad",
+                      "surface-container": "#ededf5",
+                      "primary-fixed": "#d7e2ff",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#e7e8ef",
+                      "outline-variant": "#c2c6d3",
+                      "on-secondary-container": "#592600",
+                      "background": "#f9f9ff",
+                      "inverse-on-surface": "#f0f0f8",
+                      "surface-container-low": "#f3f3fa",
+                      "inverse-primary": "#abc7ff",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#00458f",
+                      "on-primary-fixed": "#001b3f",
+                      "tertiary": "#003e1c",
+                      "secondary-container": "#fb7800",
+                      "on-secondary-fixed-variant": "#753400",
+                      "secondary-fixed-dim": "#ffb68b",
+                      "surface-container-lowest": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "32px",
+                      "margin-desktop": "48px",
+                      "base": "8px",
+                      "container-max-width": "1200px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "caption": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+        }
+        .premium-shadow {
+            box-shadow: 0 8px 24px rgba(0, 74, 153, 0.06);
+        }
+        .card-hover:hover {
+            box-shadow: 0 12px 32px rgba(0, 74, 153, 0.1);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+    </style>
+<!-- Chart.js for the line chart -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="font-body-md text-on-surface flex flex-col md:flex-row min-h-screen">
+<!-- TopAppBar for Mobile (Hidden on MD and up) -->
+<header class="md:hidden sticky top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-base bg-surface-bright shadow-sm">
+<div class="text-headline-md font-headline-md font-extrabold text-primary">KaamSetu</div>
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<img alt="Worker Profile Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small circular avatar placeholder for the worker profile showing a professional headshot in a well-lit studio setting with a clean background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8BqrS2CMAKfM2LkPvHJ1JMfmp8AvpxK-jooBI8Vl0Pobh4UM8Olku4YcLUI-IXEPgIPvLCfXY4KDmyTH7ukyE6BuT_XPX_51xp2qmi_LvLmKeMvp2ooKWlD6YFiYyem1ulve5mywg1Quq5Va_jetRDFZhM1btq2s6CEUhPPhfW6hpybWaY0m6Pd1t5nXo-OBTl95ivDeclH2RjCmHkX9H18Qy9ilwEMRNYXZuBusk3Y-3v-rcIZwV"/>
+</div>
+</header>
+<!-- SideNavBar (Visible on LG and up) -->
+<nav class="hidden lg:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant py-stack-lg z-40">
+<div class="px-margin-desktop mb-stack-lg">
+<div class="text-title-lg font-title-lg text-primary mb-4">KaamSetu</div>
+<div class="flex items-center gap-3 mb-6">
+<img alt="KaamSetu Worker Profile" class="w-12 h-12 rounded-full object-cover border-2 border-primary-container" data-alt="A professional headshot of a skilled worker, smiling confidently, wearing a clean uniform, set against a bright, modern indoor background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMz7t0RPffjtZ1NH_F3Zyd0EbWRztPcqhx1QAbPzEtcOsmSgJUyGOaT5r7WQWQhfkQl0q8L9Py29GDnAGDuuQ61SL4wXDjxQ7118ivEH9E5o3w_ohSFAPAZ-a4akxrQEQHL9DO3LCmIpJuoprepe1qqpnyME4i5PvtuqkJfETxdThFU-Y9ONG8wvg-V6wXiLQ8CfU4KsSiI3SKWvfcqwuA9fY-6eN2NlIjIXOBJQpZANwA0KHXecG7"/>
+<div>
+<h2 class="font-label-md text-label-md text-on-surface">Worker Portal</h2>
+<p class="font-caption text-caption text-on-surface-variant flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary-container inline-block"></span> Available Now</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-[12px] px-[24px] rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm">
+                Find Nearby Work
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-2">
+<li>
+<a class="flex items-center gap-3 py-3 px-4 mx-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="dashboard">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 mx-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="search">search</span>
+                        Find Jobs
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 mx-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="work">work</span>
+                        My Jobs
+                    </a>
+</li>
+<!-- ACTIVE TAB -->
+<li>
+<a class="flex items-center gap-3 py-3 px-4 mx-2 rounded-lg bg-primary-container text-on-primary-container font-bold font-label-md text-label-md shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+                        Earnings
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 mx-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="star">star</span>
+                        Reviews
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 mx-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="person">person</span>
+                        Profile
+                    </a>
+</li>
+</ul>
+</div>
+<div class="mt-auto px-2 pt-4 border-t border-outline-variant">
+<ul class="space-y-2">
+<li>
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="settings">settings</span>
+                        Settings
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-error hover:bg-error-container transition-all font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                        Logout
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 w-full lg:ml-64 p-margin-mobile md:p-margin-desktop max-w-container-max-width mx-auto pb-32 lg:pb-margin-desktop">
+<!-- Header Section -->
+<div class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Earnings Overview</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Track your income, commissions, and performance.</p>
+</div>
+<div class="flex gap-2">
+<select class="form-select block w-full md:w-auto rounded-lg border-outline-variant bg-surface-bright text-on-surface py-2 pl-3 pr-10 focus:border-primary focus:ring-primary font-label-md text-label-md">
+<option>This Month</option>
+<option>This Week</option>
+<option>Today</option>
+<option>Custom Range</option>
+</select>
+<button class="bg-surface-container border border-outline-variant text-on-surface py-2 px-4 rounded-lg hover:bg-surface-container-high transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<!-- Summary Cards (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-stack-lg">
+<!-- Main Total Card -->
+<div class="bg-primary text-on-primary rounded-xl p-6 shadow-md col-span-1 md:col-span-2 lg:col-span-1 relative overflow-hidden flex flex-col justify-between h-full">
+<div class="absolute top-0 right-0 -mr-8 -mt-8 opacity-10">
+<span class="material-symbols-outlined text-9xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-primary-fixed-dim mb-1 uppercase tracking-wider">Total &amp; Net Earnings</p>
+<div class="flex items-end gap-2 mb-4">
+<h2 class="font-display-lg text-display-lg font-bold">₹39,560</h2>
+</div>
+<div class="inline-flex items-center gap-1 bg-tertiary-container/30 text-tertiary-fixed px-2 py-1 rounded font-caption text-caption">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                        +12% from last month
+                    </div>
+</div>
+</div>
+<!-- Breakdown Grid -->
+<div class="col-span-1 md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 h-full">
+<!-- Visit Fee Earnings -->
+<div class="bg-surface-bright rounded-xl p-5 border border-outline-variant premium-shadow card-hover flex flex-col justify-center">
+<div class="flex items-center justify-between mb-2">
+<p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="directions_walk">directions_walk</span> Visit Fee Earnings
+                        </p>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface font-bold">₹8,400</p>
+</div>
+<!-- Work/Labour Earnings -->
+<div class="bg-surface-bright rounded-xl p-5 border border-outline-variant premium-shadow card-hover flex flex-col justify-center">
+<div class="flex items-center justify-between mb-2">
+<p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container" data-icon="handyman">handyman</span> Work/Labour Earnings
+                        </p>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface font-bold">₹32,000</p>
+</div>
+<!-- Commission Paid -->
+<div class="bg-error-container/30 rounded-xl p-5 border border-error/20 premium-shadow card-hover flex flex-col justify-center sm:col-span-2 lg:col-span-1">
+<div class="flex items-center justify-between mb-2">
+<p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="money_off">money_off</span> Commission Paid
+                        </p>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface font-bold">₹840</p>
+<p class="font-caption text-caption text-on-surface-variant mt-1 italic flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="info">info</span> Calculated ONLY on Visit Fees
+                    </p>
+</div>
+</div>
+</div>
+<!-- Content Area: Chart and Table -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+<!-- Chart Section -->
+<div class="xl:col-span-3 bg-surface-bright rounded-xl border border-outline-variant premium-shadow p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-lg text-title-lg text-on-surface">Earnings Trend</h3>
+<div class="flex gap-2 text-sm">
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-primary"></span> Net Earnings</span>
+</div>
+</div>
+<div class="h-72 w-full relative">
+<canvas id="earningsChart"></canvas>
+</div>
+</div>
+<!-- Table Section -->
+<div class="xl:col-span-3 bg-surface-bright rounded-xl border border-outline-variant premium-shadow overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">Recent Transactions</h3>
+<div class="flex gap-2 w-full sm:w-auto">
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="form-input block w-full rounded-lg border-outline-variant bg-surface py-2 pl-10 pr-3 focus:border-primary focus:ring-primary font-body-md text-body-md transition-shadow" placeholder="Search jobs..." type="text"/>
+</div>
+<select class="form-select hidden sm:block rounded-lg border-outline-variant bg-surface py-2 pl-3 pr-8 focus:border-primary focus:ring-primary font-body-md text-body-md">
+<option>All Services</option>
+<option>Electrical</option>
+<option>Plumbing</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider text-xs">
+<th class="p-4 whitespace-nowrap">Date</th>
+<th class="p-4">Job Title</th>
+<th class="p-4 text-right">Visit Fee</th>
+<th class="p-4 text-right">Work Charge</th>
+<th class="p-4 text-right text-error">Commission (10% of Visit)</th>
+<th class="p-4 text-right font-bold">Your Net</th>
+<th class="p-4 text-center">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-outline-variant/50">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-4 whitespace-nowrap text-on-surface-variant">24 Oct 2023</td>
+<td class="p-4 font-medium">Ceiling Fan Installation</td>
+<td class="p-4 text-right">₹300</td>
+<td class="p-4 text-right">₹500</td>
+<td class="p-4 text-right text-error">-₹30</td>
+<td class="p-4 text-right font-bold text-primary">₹770</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center gap-1 bg-tertiary-container/10 text-tertiary-container px-2 py-1 rounded-full font-label-md text-[12px]">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span> Paid
+                                    </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-4 whitespace-nowrap text-on-surface-variant">23 Oct 2023</td>
+<td class="p-4 font-medium">Kitchen Wiring Repair</td>
+<td class="p-4 text-right">₹500</td>
+<td class="p-4 text-right">₹1,200</td>
+<td class="p-4 text-right text-error">-₹50</td>
+<td class="p-4 text-right font-bold text-primary">₹1,650</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center gap-1 bg-tertiary-container/10 text-tertiary-container px-2 py-1 rounded-full font-label-md text-[12px]">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span> Paid
+                                    </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-4 whitespace-nowrap text-on-surface-variant">22 Oct 2023</td>
+<td class="p-4 font-medium">Bathroom Pipe Leak</td>
+<td class="p-4 text-right">₹200</td>
+<td class="p-4 text-right">₹800</td>
+<td class="p-4 text-right text-error">-₹20</td>
+<td class="p-4 text-right font-bold text-primary">₹980</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center gap-1 bg-secondary-container/10 text-secondary-container px-2 py-1 rounded-full font-label-md text-[12px]">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> Pending
+                                    </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-4 whitespace-nowrap text-on-surface-variant">20 Oct 2023</td>
+<td class="p-4 font-medium">AC Servicing</td>
+<td class="p-4 text-right">₹400</td>
+<td class="p-4 text-right">₹0</td>
+<td class="p-4 text-right text-error">-₹40</td>
+<td class="p-4 text-right font-bold text-primary">₹360</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center gap-1 bg-tertiary-container/10 text-tertiary-container px-2 py-1 rounded-full font-label-md text-[12px]">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span> Paid
+                                    </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant flex justify-center">
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+                        View All Transactions <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar for Mobile (Visible on MD and down) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-base pb-safe bg-surface shadow-lg rounded-t-xl border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container rounded-lg transition-colors scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container rounded-lg transition-colors scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-[10px] mt-1">Jobs</span>
+</a>
+<!-- ACTIVE TAB -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 scale-95 active:scale-90 transition-transform shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-[10px] mt-1 font-bold">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container rounded-lg transition-colors scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+<!-- Chart Initialization Script -->
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const ctx = document.getElementById('earningsChart').getContext('2d');
+            
+            // Dummy data for the current month
+            const labels = ['Oct 1', 'Oct 4', 'Oct 7', 'Oct 10', 'Oct 13', 'Oct 16', 'Oct 19', 'Oct 22', 'Oct 25'];
+            const dataValues = [1200, 1900, 1500, 2200, 1800, 2500, 2100, 2800, 39560/10]; // scaled down slightly for visual curve
+
+            // Create gradient
+            let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(0, 74, 153, 0.4)'); // Primary color with opacity
+            gradient.addColorStop(1, 'rgba(0, 74, 153, 0.0)');
+
+            const earningsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Net Earnings (₹)',
+                        data: dataValues,
+                        borderColor: '#00346f', // Primary
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#00346f',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.4 // Smooth curves
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#191c21',
+                            titleFont: { family: 'Plus Jakarta Sans', size: 12 },
+                            bodyFont: { family: 'Plus Jakarta Sans', size: 14, weight: 'bold' },
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += '₹' + context.parsed.y;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: { family: 'Plus Jakarta Sans', size: 12 },
+                                color: '#737783'
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: '#e2e2e9',
+                                borderDash: [5, 5],
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: { family: 'Plus Jakarta Sans', size: 12 },
+                                color: '#737783',
+                                callback: function(value, index, values) {
+                                    return '₹' + value;
+                                }
+                            },
+                            beginAtZero: true
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index',
+                    },
+                }
+            });
+        });
+    </script>
+</body></html>

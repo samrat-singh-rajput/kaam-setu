@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Worker Profile - KaamSetu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#737783",
+                      "background": "#f9f9ff",
+                      "inverse-on-surface": "#f0f0f8",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#c2c6d3",
+                      "on-secondary-fixed": "#321200",
+                      "on-primary-container": "#9bbdff",
+                      "primary": "#00346f",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#00582a",
+                      "surface-bright": "#f9f9ff",
+                      "surface-container-highest": "#e2e2e9",
+                      "secondary": "#994700",
+                      "secondary-container": "#fb7800",
+                      "on-secondary-fixed-variant": "#753400",
+                      "secondary-fixed-dim": "#ffb68b",
+                      "on-tertiary-fixed-variant": "#005227",
+                      "on-tertiary-container": "#69d187",
+                      "on-primary-fixed-variant": "#00458f",
+                      "surface-variant": "#e2e2e9",
+                      "tertiary": "#003e1c",
+                      "surface-container-high": "#e7e8ef",
+                      "on-primary-fixed": "#001b3f",
+                      "tertiary-fixed-dim": "#73dc90",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#ededf5",
+                      "surface-dim": "#d9d9e1",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#004a99",
+                      "surface-container-low": "#f3f3fa",
+                      "surface-tint": "#255dad",
+                      "on-surface-variant": "#424751",
+                      "primary-fixed": "#d7e2ff",
+                      "on-tertiary-fixed": "#00210c",
+                      "tertiary-fixed": "#8ff9aa",
+                      "inverse-surface": "#2e3036",
+                      "on-primary": "#ffffff",
+                      "surface": "#f9f9ff",
+                      "on-secondary-container": "#592600",
+                      "primary-fixed-dim": "#abc7ff",
+                      "inverse-primary": "#abc7ff",
+                      "secondary-fixed": "#ffdbc8",
+                      "on-surface": "#191c21",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#191c21"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "container-max-width": "1200px",
+                      "stack-lg": "32px",
+                      "margin-desktop": "48px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "base": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "title-lg": ["Plus Jakarta Sans"],
+                      "caption": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                      "title-lg": ["20px", {"lineHeight": "1.5", "fontWeight": "600"}],
+                      "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-dim docked full-width top-0 shadow-sm sticky z-50">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full max-w-container-max-width mx-auto py-4">
+<div class="font-headline-md text-headline-md text-primary dark:text-primary-fixed font-bold tracking-tight">
+                KaamSetu
+            </div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-body-md text-body-md" href="#">Home</a>
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Find Services</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-body-md text-body-md" href="#">Post a Job</a>
+</nav>
+<div class="hidden md:flex items-center gap-stack-md">
+<button class="font-label-md text-label-md text-primary hover:bg-surface-container-high px-4 py-2 rounded-full transition-colors">Login</button>
+<button class="font-label-md text-label-md bg-primary text-on-primary px-6 py-2 rounded-full hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">Become a Worker</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Column: Profile Details -->
+<div class="md:col-span-8 flex flex-col gap-stack-lg">
+<!-- Hero Section -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_4px_24px_rgba(0,52,111,0.04)] border border-surface-variant p-6 md:p-8 flex flex-col md:flex-row gap-stack-lg items-start">
+<div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden flex-shrink-0 border-4 border-surface">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged Indian male electrician wearing a clean, branded navy blue uniform. He is smiling warmly and confidently directly at the camera. The background is a brightly lit, modern home interior softly blurred out. The lighting is natural and flattering, emphasizing a trustworthy and helpful demeanor fitting for a high-end service marketplace profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMvLQqlWfQIv_VX6iBJQ-h7YgjZkyzWjwGrT_Mutu4ISs4lQ-1hLH7gW_WDqudf9e1Pi-xUnWYb5CZteV9jIU_DXYgPRKkP9dhVvTqvM3vQ2uGg2imCaKebUB44eZbrnlwe5cEEOSrYMLm_sj_Rh-9fstL1IJE5a1vjFSItV61XbkkUFy-U__9deCIslfNfS17Ttp663GJzZHpXOlEDfRxnK4EZHCrtFzaz7Pj8kDFn5v2rJxgO_Ng"/>
+</div>
+<div class="flex flex-col gap-stack-sm flex-grow">
+<div class="flex flex-wrap items-center gap-stack-md">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Rajesh Kumar</h1>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed font-caption text-caption px-3 py-1 rounded-full flex items-center gap-1 bg-opacity-30 border border-tertiary-fixed-dim">
+<span class="material-symbols-outlined icon-fill text-[16px]">verified</span>
+                            Verified Pro
+                        </span>
+</div>
+<p class="font-title-lg text-title-lg text-primary">Master Electrician</p>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-2 mt-2 font-body-md text-body-md text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined icon-fill text-secondary-container">star</span>
+<span class="font-bold text-on-surface">4.9</span>
+<span>(124 Reviews)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-outline">work_history</span>
+<span>12 Years Experience</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-outline">location_on</span>
+<span>Andheri West, Mumbai</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Bar -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col items-center justify-center text-center border border-surface-variant/50">
+<span class="font-headline-md text-headline-md text-primary">500+</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Jobs Accepted</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col items-center justify-center text-center border border-surface-variant/50">
+<span class="font-headline-md text-headline-md text-primary">98%</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Completion Rate</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col items-center justify-center text-center border border-surface-variant/50">
+<span class="font-headline-md text-headline-md text-primary">45 mins</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Avg. Response Time</span>
+</div>
+</section>
+<!-- Tabs Section -->
+<section class="mt-4">
+<div class="flex border-b border-outline-variant/30 mb-6 overflow-x-auto">
+<button class="tab-btn active px-6 py-3 font-label-md text-label-md text-primary border-b-2 border-primary transition-colors whitespace-nowrap" data-target="tab-about">About</button>
+<button class="tab-btn px-6 py-3 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap" data-target="tab-area">Service Area</button>
+<button class="tab-btn px-6 py-3 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap" data-target="tab-reviews">Reviews</button>
+<button class="tab-btn px-6 py-3 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap" data-target="tab-work">Previous Work</button>
+</div>
+<!-- Tab: About -->
+<div class="tab-content active flex flex-col gap-stack-lg" id="tab-about">
+<div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-[0_2px_12px_rgba(0,52,111,0.03)] border border-surface-variant">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4">Bio</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                            Hi, I'm Rajesh. I have been providing top-tier electrical services in Mumbai for over a decade. From simple wire fixes and ceiling fan installations to complex full-house rewiring and smart home integrations, I handle it all with precision and safety as my top priorities. I believe in transparent pricing and leaving every workspace cleaner than I found it.
+                        </p>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4">Specialized Skills</h3>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant border border-surface-variant">Wiring &amp; Rewiring</span>
+<span class="bg-surface-container px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant border border-surface-variant">Panel Upgrades</span>
+<span class="bg-surface-container px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant border border-surface-variant">Smart Home Setup</span>
+<span class="bg-surface-container px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant border border-surface-variant">Fault Finding</span>
+<span class="bg-surface-container px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant border border-surface-variant">Lighting Installation</span>
+</div>
+</div>
+</div>
+<!-- Tab: Service Area -->
+<div class="tab-content" id="tab-area">
+<div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-[0_2px_12px_rgba(0,52,111,0.03)] border border-surface-variant">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4">Coverage Map</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Rajesh primarily serves the Western Suburbs but is available for major projects across Greater Mumbai.</p>
+<div class="w-full h-64 md:h-80 rounded-lg overflow-hidden border border-outline-variant bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="A clean, modern stylized map interface centered on Mumbai, India, specifically highlighting the western suburbs like Andheri and Bandra. The map utilizes a minimalist vector style with a light gray and white color palette, accented by subtle blue and green tones. A semi-transparent blue circular overlay denotes the primary service radius." data-location="Mumbai" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJBejkSalwc5UZb__4k_D0-TF9MS6ff_L2aZXTFHt-iPGQXY5F7_6jBwyMkYmFj9gCC38I5woXgyFsnho1fnH-8jikq4mXcrW3suUB8IhplSlKMVxGx4DJcX2of-1lgiehRfxgUR3p4-nVeXZXXs8690H74XByetaFdVfa8OcP4Uc83do5uQ5fFlni8sbT-pEuz494Df777qssoQgo0kmV92tfGpK_oFzrSaVrbxDFLKGZjimhcoBB"/>
+</div>
+</div>
+</div>
+<!-- Tab: Reviews -->
+<div class="tab-content flex flex-col gap-stack-md" id="tab-reviews">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-surface-variant shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold">A</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Ananya S.</h4>
+<span class="font-caption text-caption text-outline">2 weeks ago</span>
+</div>
+</div>
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined icon-fill text-[18px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[18px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[18px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[18px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[18px]">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Rajesh was incredibly professional and punctual. He fixed our persistent tripping issue within an hour and explained the problem clearly. Highly recommend!</p>
+</div>
+</div>
+<!-- Tab: Previous Work -->
+<div class="tab-content" id="tab-work">
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<div class="aspect-square rounded-lg overflow-hidden border border-surface-variant">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" data-alt="A close-up photograph of a newly installed, modern electrical distribution panel box inside a residential home. The wiring is exceptionally neat and organized, bound with zip ties, demonstrating high-quality workmanship. The lighting is bright and clear, highlighting the professional finish against a clean white wall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8tRU2kXUzSGtEcbKTY8v_Tc08t4QOR0jgJryG2tznqrab0jQ4PdQvZ1QB1VxsNWFLzgx2lGf1UrmaxHZDBusisV_YCrPILdh903XPDq4m_BnZ7Mt0QuLhNmMPMx9z007b16aazBRl9k66RsK7svgXK94cfCpQF2-dWdNArWet4CIShgUU63czExFLfaggqVQJmLbN8E-Kgn7r6j8TtchE-KCFryyueMQj1F6-PlR6txbzEbQS9AzY"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden border border-surface-variant">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" data-alt="A photograph of elegant recessed LED ceiling lights glowing warmly in a modern, sophisticated living room. The installation is flawless, with no visible wires or damage to the plaster. The ambient lighting highlights the professional installation quality typical of high-end home services." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSBuqDzOr2eBJGM0BOUieJOuyXq-Hx3rBJb1QyCPhWYqcHywQiSb8eilCS3VndfqDUxZqrrz1gyLV3w1auUc-rSUz_uQZICytTzXWKL1YX_Q_DLtPkIg9eZLGyq6H-7FIGqy_3JNqz1wobGeFkBHz_AwJruds6j0d4OI_d7VUBufM-l2iXaUqoRQ5ILtxXuiMdcf0bUM5zsdR_Rg_MOWhHUMvsCt6OT6wC7gmA5jB_WV5w_yQsVXiw"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sticky Booking Card -->
+<aside class="md:col-span-4 relative mt-8 md:mt-0">
+<div class="sticky top-[100px] bg-surface-container-lowest rounded-xl shadow-[0_8px_32px_rgba(0,52,111,0.08)] border border-surface-variant p-6 flex flex-col gap-stack-lg">
+<div class="flex justify-between items-end border-b border-outline-variant/30 pb-4">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Standard Visit Fee</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">₹150</h2>
+</div>
+<span class="font-caption text-caption text-primary bg-primary-fixed-dim/30 px-2 py-1 rounded-md">Fixed Price</span>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-md text-label-md text-on-surface">Select Date</label>
+<!-- Mock Calendar Input -->
+<div class="relative w-full">
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all pl-10 cursor-pointer" placeholder="Tomorrow, 10:00 AM" readonly="" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">calendar_month</span>
+</div>
+</div>
+<div class="flex flex-col gap-stack-sm mt-2">
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<span>Visit Fee</span>
+<span>₹150</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<span>Platform Fee</span>
+<span>₹20</span>
+</div>
+<div class="flex justify-between items-center font-title-lg text-title-lg text-on-surface mt-2 pt-2 border-t border-outline-variant/30">
+<span>Total Estimate</span>
+<span>₹170</span>
+</div>
+</div>
+<button class="w-full bg-secondary-container text-white py-4 rounded-lg font-label-md text-label-md flex justify-center items-center gap-2 hover:bg-secondary transition-colors shadow-md mt-4">
+                    Check Availability &amp; Book
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<p class="font-caption text-caption text-center text-outline mt-2 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">lock</span> Secure payment via KaamSetu
+                </p>
+</div>
+</aside>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant full-width bottom mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max-width mx-auto">
+<div class="flex flex-col gap-stack-sm md:col-span-1">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">KaamSetu</span>
+<p class="font-caption text-caption text-on-surface dark:text-inverse-on-surface mt-2">
+                    © 2024 KaamSetu Technologies. All rights reserved. Connecting Skill with Need.
+                </p>
+</div>
+<div class="flex flex-col gap-stack-sm md:col-span-3 md:flex-row md:justify-end gap-x-8">
+<a class="font-caption text-caption text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">About Us</a>
+<a class="font-caption text-caption text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Safety &amp; Trust</a>
+<a class="font-caption text-caption text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Help Center</a>
+<a class="font-caption text-caption text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Career</a>
+</div>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active styles from all tabs
+                    tabs.forEach(t => {
+                        t.classList.remove('active', 'text-primary', 'border-b-2', 'border-primary');
+                        t.classList.add('text-on-surface-variant');
+                    });
+                    
+                    // Add active styles to clicked tab
+                    tab.classList.remove('text-on-surface-variant');
+                    tab.classList.add('active', 'text-primary', 'border-b-2', 'border-primary');
+
+                    // Hide all content
+                    contents.forEach(c => c.classList.remove('active'));
+
+                    // Show target content
+                    const targetId = tab.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Worker Verification Portal - KaamSetu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#191c21",
+                        "surface-container-highest": "#e2e2e9",
+                        "surface-bright": "#f9f9ff",
+                        "outline": "#737783",
+                        "surface-dim": "#d9d9e1",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2e3036",
+                        "primary-container": "#004a99",
+                        "on-secondary-container": "#592600",
+                        "secondary-fixed-dim": "#ffb68b",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#ededf5",
+                        "primary": "#00346f",
+                        "on-primary-fixed": "#001b3f",
+                        "outline-variant": "#c2c6d3",
+                        "secondary": "#994700",
+                        "on-secondary-fixed-variant": "#753400",
+                        "on-secondary-fixed": "#321200",
+                        "surface-container-high": "#e7e8ef",
+                        "on-tertiary-container": "#69d187",
+                        "surface-container-low": "#f3f3fa",
+                        "on-tertiary-fixed-variant": "#005227",
+                        "secondary-container": "#fb7800",
+                        "surface-variant": "#e2e2e9",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#9bbdff",
+                        "tertiary-fixed-dim": "#73dc90",
+                        "background": "#f9f9ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#8ff9aa",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#d7e2ff",
+                        "on-tertiary-fixed": "#00210c",
+                        "tertiary-container": "#00582a",
+                        "tertiary": "#003e1c",
+                        "on-surface-variant": "#424751",
+                        "secondary-fixed": "#ffdbc8",
+                        "inverse-primary": "#abc7ff",
+                        "on-surface": "#191c21",
+                        "on-primary-fixed-variant": "#00458f",
+                        "surface-tint": "#255dad",
+                        "primary-fixed-dim": "#abc7ff",
+                        "inverse-on-surface": "#f0f0f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max-width": "1200px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Plus Jakarta Sans"],
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "title-lg": ["20px", { "lineHeight": "1.5", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Ambient shadow utility as per style guide */
+        .shadow-ambient {
+            box-shadow: 0 8px 24px rgba(0, 74, 153, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface shadow-sm dark:shadow-none docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max-width mx-auto h-[72px]">
+<!-- Brand -->
+<div class="font-display-lg text-display-lg font-extrabold text-primary dark:text-inverse-primary tracking-tight">
+                KaamSetu
+            </div>
+<!-- Navigation Links (Hidden on mobile, flex on md+) -->
+<nav class="hidden md:flex gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Find Services</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Post a Job</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">How It Works</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Become a Worker</a>
+</nav>
+<!-- Actions -->
+<div class="hidden md:flex items-center gap-4">
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 px-4 py-2">
+                    Login/Sign Up
+                </button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200">
+                    Find a Worker
+                </button>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant docked left-0 h-full w-64 flex-shrink-0 z-40">
+<div class="flex flex-col h-full py-8 px-4">
+<!-- Profile Header -->
+<div class="flex items-center gap-4 mb-8 px-4">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="A professional headshot of an administrative user in a modern office environment, warm bright lighting, corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkIzXOkAr4dt_B5Fd2x0DmbAyIgVpO8DJ4DphSyeHrj_QoERilusAOyHp2JbX5uGIXt5pdC9R9KiKKPOltSmd3NxKY1WuU9GjQhk1OlSc-N1kiuJLpoDXHFYHxB6lpzBUPyVBMAdlh538kA77qqF4luOG61QLKzoPWbjNkFb9sBIWjgTs4hS47FVOEZ3d-YurxLAaWP4ORFTNgcoD7KY7SYMUBuICXdHB-0jx-E1-2wG8G6SQcA208"/>
+<div>
+<div class="font-title-lg text-title-lg font-bold text-primary dark:text-inverse-primary">Welcome back</div>
+<div class="font-caption text-caption text-on-surface-variant">Manage your services</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 font-label-md text-label-md hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                        Dashboard
+                    </a>
+<!-- Active State mapped to Dashboard intent for admin view -->
+<a class="flex items-center gap-4 bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-3 font-label-md text-label-md translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-weight="fill">person</span>
+                        Worker Profile
+                    </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 font-label-md text-label-md hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                        My Bookings
+                    </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 font-label-md text-label-md hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">payments</span>
+                        Payments
+                    </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 font-label-md text-label-md hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">chat</span>
+                        Messages
+                    </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 font-label-md text-label-md hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</nav>
+<!-- Footer Actions -->
+<div class="mt-auto space-y-2 pt-4 border-t border-outline-variant/30">
+<button class="w-full flex justify-center items-center gap-2 bg-secondary text-on-secondary font-label-md text-label-md px-4 py-3 rounded-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors mb-4">
+<span class="material-symbols-outlined">support_agent</span>
+                        Get Help
+                    </button>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-2 font-label-md text-label-md hover:bg-surface-variant dark:hover:bg-surface-container-highest rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+                        Support
+                    </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-2 font-label-md text-label-md hover:bg-surface-variant dark:hover:bg-surface-container-highest rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+                        Logout
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-background p-margin-mobile md:p-margin-desktop">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-stack-lg gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Worker Verification</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Review and manage pending service provider applications.</p>
+</div>
+<!-- Status Filter -->
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="px-4 py-2 bg-surface text-primary shadow-sm rounded-md font-label-md text-label-md">Pending (12)</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-variant rounded-md font-label-md text-label-md transition-colors">Approved</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-variant rounded-md font-label-md text-label-md transition-colors">Rejected</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Pending List -->
+<div class="lg:col-span-4 flex flex-col gap-stack-md h-[calc(100vh-200px)] overflow-y-auto pr-2">
+<!-- Search -->
+<div class="relative mb-2">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-shadow" placeholder="Search by name or ID..." type="text"/>
+</div>
+<!-- List Item: Active -->
+<div class="bg-surface p-4 rounded-xl shadow-ambient border-l-4 border-primary cursor-pointer hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of an Indian tradesman wearing a casual uniform, confident expression, well-lit studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALdTwiiOXwnVzW-yKHPzsjYcwnLWANRoO-lSOs7Vu-3oM_13zV7pWuZf4oaHnIjjE1CBeF2E5fIG5eYHFlURmKBXB2eEWnaW9wScGXeXQ87hRpk4pTCSWJdclN_KYG33K053b7MNVWRRWNHuDtFSI_bSnaMyUFRgBr3J3Qj3KfQqverTPFpj92fk5r18PpuBya9NlYuDjDAZAc4CP1Tpbg1s0KNp5Kxl6uQsg5xO6TrJtoIfyaqYGo"/>
+<div class="flex-1">
+<h3 class="font-title-lg text-title-lg text-on-surface">Rajesh Kumar</h3>
+<p class="font-caption text-caption text-on-surface-variant">ID: KS-9823 • Electrician</p>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-1 rounded font-caption text-caption">Pending</span>
+</div>
+</div>
+<!-- List Item: Inactive -->
+<div class="bg-surface p-4 rounded-xl border border-outline-variant cursor-pointer hover:shadow-ambient hover:border-transparent transition-all">
+<div class="flex items-center gap-4 opacity-75">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a female Indian cleaning professional, smiling warmly, clean well-lit environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGWWI4ecb-n10sf4HeNzi7gIyo7XrHv__lzWhNx4sk5UERN6oIpliIejOimiCCPk-WzYwqL0OvKT_-yCHex4gno7Fpgpn9eU2DENlQgsDoyGnooIrtTvtUCUY2--fDEHcqGrpd0jpJ1waaEKLdTjgpC-aYn2L6k8cqIlGYiA2vqGQ73oTS2YMNBktDKDvgpm7JRkNpjJpOP8JxTKo-Bt-m3S3wZofKPiFFFnVFqyESOdvl2R_GhHDn"/>
+<div class="flex-1">
+<h3 class="font-title-lg text-title-lg text-on-surface">Priya Sharma</h3>
+<p class="font-caption text-caption text-on-surface-variant">ID: KS-9824 • Housekeeping</p>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-1 rounded font-caption text-caption">Pending</span>
+</div>
+</div>
+<!-- List Item: Inactive -->
+<div class="bg-surface p-4 rounded-xl border border-outline-variant cursor-pointer hover:shadow-ambient hover:border-transparent transition-all">
+<div class="flex items-center gap-4 opacity-75">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary font-title-lg">AS</div>
+<div class="flex-1">
+<h3 class="font-title-lg text-title-lg text-on-surface">Amit Singh</h3>
+<p class="font-caption text-caption text-on-surface-variant">ID: KS-9825 • Plumbing</p>
+</div>
+<span class="bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded font-caption text-caption">In Review</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Deep Dive View -->
+<div class="lg:col-span-8 bg-surface rounded-2xl shadow-ambient p-margin-mobile md:p-stack-lg border border-outline-variant/50">
+<!-- Profile Header Detailed -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center pb-stack-md border-b border-outline-variant mb-stack-md">
+<div class="flex items-center gap-6">
+<img class="w-20 h-20 rounded-full object-cover shadow-sm" data-alt="A high-quality close-up portrait of Rajesh Kumar, an Indian electrician in professional attire, bright and trustworthy lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk3stkd3Tk-vtxGWF87YdipsCwtf-fA6OyKgr8skZyhQwu6fHEuhxMDck7yjIXuydKldiZ7bDbmz5i5a_6TEHkI-PcEw50YeFzjt-ELGU1n0R8qvVrqT6fbe1Y6XMKChNkAbxMPE3gThwSy6l1-DFlnDj06Am7SvNWAp78qGfxus4UhHaIlDhaY0aGZOJJTRgVEKhYFpIZg_bVVzh7t-VHmoqsIOHppyWbJ6hpLmXruQDD38cvaNYy"/>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+                                    Rajesh Kumar
+                                    <span class="material-symbols-outlined text-tertiary-container text-xl" title="Basic KYC Done">verified</span>
+</h2>
+<div class="flex gap-4 mt-2 font-caption text-caption text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">work</span> Senior Electrician</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Mumbai, MH</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> Applied 2 days ago</span>
+</div>
+</div>
+</div>
+<!-- Trust Score Widget -->
+<div class="mt-4 md:mt-0 flex flex-col items-center bg-surface-bright p-3 rounded-lg border border-outline-variant/50">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Verification Score</span>
+<div class="font-title-lg text-title-lg text-secondary-container mt-1">65%</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary-container h-full w-[65%]"></div>
+</div>
+</div>
+</div>
+<!-- 3-Column Layout for Details -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg">
+<!-- 1. Document Verification -->
+<div class="bg-surface-container-low p-4 rounded-xl">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span>
+                                Documents
+                            </h3>
+<div class="space-y-4">
+<!-- Aadhar -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-tertiary-container/10 flex items-center justify-center text-tertiary-container">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Aadhaar Card</p>
+<p class="font-caption text-caption text-on-surface-variant">Verified by OCR</p>
+</div>
+</div>
+<button class="text-primary hover:underline font-caption text-caption">View</button>
+</div>
+<!-- PAN -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-container/10 flex items-center justify-center text-secondary-container">
+<span class="material-symbols-outlined text-[20px]">pending</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">PAN Card</p>
+<p class="font-caption text-caption text-on-surface-variant">Manual check req.</p>
+</div>
+</div>
+<button class="text-primary hover:underline font-caption text-caption">Review</button>
+</div>
+<!-- Address -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-tertiary-container/10 flex items-center justify-center text-tertiary-container">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Address Proof</p>
+<p class="font-caption text-caption text-on-surface-variant">Matched Utility Bill</p>
+</div>
+</div>
+<button class="text-primary hover:underline font-caption text-caption">View</button>
+</div>
+</div>
+</div>
+<!-- 2. Skill Assessment -->
+<div class="bg-surface-container-low p-4 rounded-xl">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">handyman</span>
+                                Skill Assessment
+                            </h3>
+<div class="space-y-4">
+<div>
+<p class="font-caption text-caption text-on-surface-variant mb-1">Declared Experience</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">8 Years</p>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant mb-2">Trade Test Video</p>
+<div class="relative w-full h-24 bg-surface-container-highest rounded-lg overflow-hidden group cursor-pointer">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A thumbnail of a video showing hands wiring an electrical panel, well-lit, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmngYrZPjCa7WhtsrZPiUuAEMzcFzHQoeTjxyV9BnMSsXlPP5-E7Dh9HsrazxxpDM92Us1MZ3O6gXVJNcBfmUNphOcll0lhcaZscClHUihegdSIJZYVh500x65D-La0_771m-0saFLtKIi7GSCuo394_cRxAN47llTTgC6QBRC2aaDdpk6YUKJfLU24s8BIbpuNbfbB7-vyueaVNq8fkE2C0GPGHPYHjRQzX7ApoBTz7QeH4PzxCF-"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-3xl drop-shadow-md">play_circle</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="bg-surface px-2 py-1 rounded text-on-surface-variant font-caption border border-outline-variant">Wiring</span>
+<span class="bg-surface px-2 py-1 rounded text-on-surface-variant font-caption border border-outline-variant">Installation</span>
+</div>
+</div>
+</div>
+<!-- 3. Background Check -->
+<div class="bg-surface-container-low p-4 rounded-xl">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shield</span>
+                                Background
+                            </h3>
+<div class="space-y-4">
+<!-- Police -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<p class="font-label-md text-label-md text-on-surface">Police Verification</p>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">Missing</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">API check failed, physical copy needed.</p>
+</div>
+<hr class="border-outline-variant/30"/>
+<!-- References -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<p class="font-label-md text-label-md text-on-surface">Reference Check</p>
+<span class="bg-tertiary-container/10 text-tertiary-container px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">Passed</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">Previous contractor validated work history.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Panel -->
+<div class="bg-surface-bright border border-outline-variant/50 p-4 rounded-xl flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-body-md text-on-surface-variant italic">
+                            Action required: Review PAN card and request Police Verification document.
+                        </p>
+<div class="flex gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-4 py-2 bg-surface text-error border border-error rounded-lg font-label-md text-label-md hover:bg-error-container transition-colors">
+                                Reject
+                            </button>
+<button class="flex-1 sm:flex-none px-4 py-2 bg-surface text-primary border border-primary rounded-lg font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-colors">
+                                Request Info
+                            </button>
+<button class="flex-1 sm:flex-none px-6 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-fixed-variant transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled="" title="Complete pending checks first">
+                                Approve
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-inverse-surface dark:bg-surface-container-lowest full-width bottom-0 z-50">
+<div class="w-full py-12 px-margin-desktop max-w-container-max-width mx-auto flex flex-col md:flex-row justify-between items-start gap-8 mt-stack-lg">
+<div class="flex flex-col gap-4 max-w-sm">
+<div class="font-title-lg text-title-lg font-bold text-inverse-on-surface dark:text-primary">
+                    KaamSetu
+                </div>
+<p class="font-caption text-caption text-surface-variant dark:text-on-surface-variant">
+                    © 2024 KaamSetu. Bridging Skills and Needs. Admin Console.
+                </p>
+</div>
+<nav class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-4">
+<a class="font-body-md text-body-md text-surface-variant dark:text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">About Us</a>
+<a class="font-body-md text-body-md text-surface-variant dark:text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-surface-variant dark:text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-surface-variant dark:text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Help Center</a>
+<a class="font-body-md text-body-md text-surface-variant dark:text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Contact Us</a>
+</nav>
+</div>
+</footer>
+</body></html>

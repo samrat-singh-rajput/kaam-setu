@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KaamSetu - User Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#737783",
+                      "background": "#f9f9ff",
+                      "inverse-on-surface": "#f0f0f8",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#c2c6d3",
+                      "on-secondary-fixed": "#321200",
+                      "on-primary-container": "#9bbdff",
+                      "primary": "#00346f",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#00582a",
+                      "surface-bright": "#f9f9ff",
+                      "surface-container-highest": "#e2e2e9",
+                      "secondary": "#994700",
+                      "secondary-container": "#fb7800",
+                      "on-secondary-fixed-variant": "#753400",
+                      "secondary-fixed-dim": "#ffb68b",
+                      "on-tertiary-fixed-variant": "#005227",
+                      "on-tertiary-container": "#69d187",
+                      "on-primary-fixed-variant": "#00458f",
+                      "surface-variant": "#e2e2e9",
+                      "tertiary": "#003e1c",
+                      "surface-container-high": "#e7e8ef",
+                      "on-primary-fixed": "#001b3f",
+                      "tertiary-fixed-dim": "#73dc90",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#ededf5",
+                      "surface-dim": "#d9d9e1",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#004a99",
+                      "surface-container-low": "#f3f3fa",
+                      "surface-tint": "#255dad",
+                      "on-surface-variant": "#424751",
+                      "primary-fixed": "#d7e2ff",
+                      "on-tertiary-fixed": "#00210c",
+                      "tertiary-fixed": "#8ff9aa",
+                      "inverse-surface": "#2e3036",
+                      "on-primary": "#ffffff",
+                      "surface": "#f9f9ff",
+                      "on-secondary-container": "#592600",
+                      "primary-fixed-dim": "#abc7ff",
+                      "inverse-primary": "#abc7ff",
+                      "secondary-fixed": "#ffdbc8",
+                      "on-surface": "#191c21",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#191c21"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "container-max-width": "1200px",
+                      "stack-lg": "32px",
+                      "margin-desktop": "48px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "base": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "caption": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased">
+<!-- TopNavBar -->
+<nav class="hidden md:flex bg-surface shadow-sm sticky top-0 z-50 docked full-width">
+<div class="flex justify-between items-center px-margin-desktop w-full max-w-container-max-width mx-auto py-4">
+<div class="font-headline-md text-headline-md text-primary font-bold">KaamSetu</div>
+<ul class="flex gap-gutter font-body-md text-body-md">
+<li><a class="text-primary font-bold border-b-2 border-primary hover:text-primary transition-colors Active: opacity-80 scale-95" href="#">Home</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Find Services</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Post a Job</a></li>
+</ul>
+<div class="flex gap-4 items-center">
+<button class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors">Login</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-3 px-6 rounded-lg hover:bg-primary-container transition-colors">Become a Worker</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow max-w-container-max-width mx-auto w-full px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Greeting -->
+<header class="mb-stack-lg">
+<h1 class="font-display-lg text-display-lg text-primary">Good Morning, Anjali</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Here's a quick overview of your KaamSetu activities today.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-stack-lg">
+<!-- Summary Cards (Span 4 cols each on large, full on small) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_24px_rgba(0,52,111,0.06)] border border-outline-variant/30 flex flex-col justify-between hover:shadow-[0_12px_32px_rgba(0,52,111,0.08)] transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary-container text-4xl" data-icon="book_online">book_online</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant font-caption text-caption px-2 py-1 rounded-full">2 Active</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Active Bookings</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">View your ongoing service requests.</p>
+</div>
+</div>
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_24px_rgba(0,52,111,0.06)] border border-outline-variant/30 flex flex-col justify-between hover:shadow-[0_12px_32px_rgba(0,52,111,0.08)] transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary-container text-4xl" data-icon="task_alt">task_alt</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant font-caption text-caption px-2 py-1 rounded-full">15 Done</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Completed Jobs</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Review past services and invoices.</p>
+</div>
+</div>
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_24px_rgba(0,52,111,0.06)] border border-outline-variant/30 flex flex-col justify-between hover:shadow-[0_12px_32px_rgba(0,52,111,0.08)] transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="favorite">favorite</span>
+<span class="bg-primary-fixed text-on-primary-fixed-variant font-caption text-caption px-2 py-1 rounded-full">5 Saved</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Saved Workers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Quick access to your preferred pros.</p>
+</div>
+</div>
+<!-- Current Booking Status (Span 8 cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_24px_rgba(0,52,111,0.06)] border border-outline-variant/30 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-2 h-full bg-secondary-container"></div>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pl-4">
+<div>
+<span class="bg-surface-container text-primary font-caption text-caption px-2 py-1 rounded-full mb-2 inline-block font-bold tracking-wider uppercase">Current Status</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Worker on the way</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Fan Repair • Arriving in ~15 mins</p>
+</div>
+<div class="mt-4 md:mt-0 bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md px-4 py-2 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined fill-icon text-sm" data-icon="check_circle">check_circle</span> Verified Pro
+                    </div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-lg pl-8">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img alt="Worker Avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of a professional Indian electrician wearing a clean, branded navy blue uniform. He has a friendly, reassuring smile and is well-groomed. The lighting is soft and natural, emphasizing trust and reliability. The background is a slightly blurred modern home interior, conveying a clean and professional service environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEKOfrVlF7hyJ6qxdoeyOqzXN3-sqlS5gpEEMQ7nETAbrGYEyqPIkKQZ9pUqK8DauN6r_9jkWP02EWoZ437gW23nPKj6YAwQEGHMI-gyPjxzU3wNwiXWAJyt3lE85b02117SWwH2pVX2fJoWTYMfwOIGSDcsr99nQarEL_8wuEu0O291l_RqKOK4V_qpqhT6H0t7_EnJeXJe3aHXxJRUHLDgLDmiAW0-RrE_FZu5UPHcoyq2N9taau"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-title-lg text-title-lg text-on-surface">Rajesh Kumar</h4>
+<div class="flex items-center gap-1 text-secondary-container font-label-md text-label-md">
+<span class="material-symbols-outlined fill-icon text-sm" data-icon="star">star</span> 4.9 (120 reviews)
+                        </div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</button>
+</div>
+</div>
+<!-- Progress Tracker -->
+<div class="mt-6 pl-4 pr-4">
+<div class="relative flex justify-between items-center">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-surface-variant rounded-full -z-10"></div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-2/3 h-1 bg-secondary-container rounded-full -z-10"></div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+</div>
+<span class="font-caption text-caption mt-2 text-on-surface">Booked</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+</div>
+<span class="font-caption text-caption mt-2 text-on-surface">Assigned</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary border-2 border-surface flex items-center justify-center shadow-sm ring-4 ring-secondary-container/20">
+<span class="material-symbols-outlined text-sm" data-icon="directions_car">directions_car</span>
+</div>
+<span class="font-caption text-caption mt-2 text-secondary-container font-bold">On the way</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-sm" data-icon="home">home</span>
+</div>
+<span class="font-caption text-caption mt-2 text-on-surface-variant">Arrived</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommended for You (Span 4 cols) -->
+<div class="lg:col-span-4 bg-surface rounded-xl p-6 shadow-[0_4px_16px_rgba(0,52,111,0.04)] border border-outline-variant/20 flex flex-col">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-4">Recommended for You</h2>
+<div class="flex-grow flex flex-col gap-4">
+<a class="group flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant/30" href="#">
+<div class="w-14 h-14 rounded-lg bg-primary-fixed flex items-center justify-center text-primary overflow-hidden flex-shrink-0">
+<img alt="Deep Cleaning" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A clean, sparkling residential living room after a deep cleaning service. Sunlight streams through large windows, highlighting dust-free surfaces and a spotless floor. The overall color palette features bright whites and soft neutrals, conveying a sense of hygiene, freshness, and high-quality home care services." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmM-KHZ6wn-1t2yXPzzZ9EDYoW1Oi2xv-SfJlvpCyS_A59YAV6iDlhfJQGI_7iNUGP7GFPF_M9czZiq0xSn0VGP5d-s2PD9qgs0qfyz2BNAXyIcLnWCyplQEG7uLRPCIOC1vjswq878RYb9dA0NzABzds-9_o1s6Km-IVziSQD1gS95tr37G7zycz51T0lbPr1dyafx8aYPMMCTTx2clj1jMfdgPixUieTzU3AJVbhLePr1er-vUzG"/>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Deep Cleaning</h4>
+<p class="font-caption text-caption text-on-surface-variant">Starting at ₹999</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="group flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant/30" href="#">
+<div class="w-14 h-14 rounded-lg bg-primary-fixed flex items-center justify-center text-primary overflow-hidden flex-shrink-0">
+<img alt="AC Servicing" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A modern split air conditioning unit mounted on a pristine white wall, with a professional technician's gloved hands gently cleaning the filters. The scene is well-lit, emphasizing precision and technical expertise in appliance maintenance. The aesthetic is clinical yet reassuring, fitting for a premium home service brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZjc8K_BbJ5f3-rAnh3SWwYtbNdZnC7CC_jPz9DmPkBzeZdkfjJa6FCE5AsD0YCUSjWRazu_ban7xAER-moA07jFGVKofMWYE1hhLqGeSdAEm9vJUzUP4PDweALWaqi8SbezZ0eirrKsohgbxAJPb802-nFscN72ChFS5yvXii6jv7kmjw_mqOo5Xs8tWfxO_alDNgc-PlTJFevVZTeh1h322rpRYgivGHm6js9XHldMLrm5FXWMzE"/>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">AC Servicing</h4>
+<p class="font-caption text-caption text-on-surface-variant">Starting at ₹499</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="group flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant/30" href="#">
+<div class="w-14 h-14 rounded-lg bg-primary-fixed flex items-center justify-center text-primary overflow-hidden flex-shrink-0">
+<img alt="Plumbing" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A neatly organized toolbox open on a clean kitchen counter, with a focus on high-quality plumbing tools. The background is softly out of focus, showing modern kitchen fixtures. The lighting is bright and professional, suggesting reliability and readiness to solve household maintenance issues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFLQZmzc5xviQwhOE5yN0S5G3Qb0TGC-03mezOPllTScE6jRI1s1EqdDcO4_1O_3JW2dUTG3U6meu76Igoaw79850PHyIcxjU6H-YXQ1aR1ZsXlFLtlKVSpZ_eIIDmhuCuE8QREt5tcwjfA6Ni-904KrICzLUv2JKoixcAVPMMbZjq79VAqE014V_OSVO-4mgshFhFyoRLJiuEJnTrO3XeLHt3JAoJscMPKHto1G6fgqZ5xeTMj3dy"/>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Plumbing Fixes</h4>
+<p class="font-caption text-caption text-on-surface-variant">Starting at ₹299</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<button class="mt-4 w-full py-2 border border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors">View All Services</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)] docked full-width bottom-0 rounded-t-xl fixed w-full z-50 flex justify-around items-center px-4 pb-4 pt-2">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 Active: scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md mt-1">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md mt-1">Profile</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="hidden md:block bg-surface-container-highest border-t border-outline-variant full-width bottom">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-stack-lg max-w-container-max-width mx-auto">
+<div class="col-span-1">
+<div class="font-headline-md text-headline-md text-primary mb-4 font-bold">KaamSetu</div>
+<p class="font-caption text-caption text-on-surface">© 2024 KaamSetu Technologies. All rights reserved. Connecting Skill with Need.</p>
+</div>
+<div class="col-span-3 flex flex-wrap gap-x-8 gap-y-4 justify-end items-center">
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Safety &amp; Trust</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Career</a>
+</div>
+</div>
+</footer>
+</body></html>

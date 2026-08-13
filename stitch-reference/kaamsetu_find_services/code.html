@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KaamSetu - Find Services</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#d9d9e1",
+                      "tertiary-container": "#00582a",
+                      "on-tertiary-fixed-variant": "#005227",
+                      "background": "#f9f9ff",
+                      "on-tertiary": "#ffffff",
+                      "on-background": "#191c21",
+                      "surface-container": "#ededf5",
+                      "on-primary-fixed-variant": "#00458f",
+                      "on-error-container": "#93000a",
+                      "secondary-container": "#fb7800",
+                      "secondary-fixed": "#ffdbc8",
+                      "on-surface-variant": "#424751",
+                      "inverse-primary": "#abc7ff",
+                      "surface-container-high": "#e7e8ef",
+                      "primary-fixed": "#d7e2ff",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#2e3036",
+                      "surface-container-low": "#f3f3fa",
+                      "outline": "#737783",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#191c21",
+                      "on-secondary-fixed-variant": "#753400",
+                      "outline-variant": "#c2c6d3",
+                      "tertiary-fixed-dim": "#73dc90",
+                      "surface": "#f9f9ff",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#abc7ff",
+                      "on-primary-container": "#9bbdff",
+                      "surface-variant": "#e2e2e9",
+                      "on-secondary-container": "#592600",
+                      "surface-container-highest": "#e2e2e9",
+                      "tertiary": "#003e1c",
+                      "on-tertiary-fixed": "#00210c",
+                      "inverse-on-surface": "#f0f0f8",
+                      "on-secondary-fixed": "#321200",
+                      "primary": "#00346f",
+                      "primary-container": "#004a99",
+                      "on-tertiary-container": "#69d187",
+                      "tertiary-fixed": "#8ff9aa",
+                      "secondary-fixed-dim": "#ffb68b",
+                      "on-primary-fixed": "#001b3f",
+                      "surface-tint": "#255dad",
+                      "on-secondary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-bright": "#f9f9ff",
+                      "secondary": "#994700",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "48px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px",
+                      "gutter": "24px",
+                      "container-max-width": "1200px",
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "title-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "caption": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "title-lg": ["20px", {"lineHeight": "1.5", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                      "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .ai-gradient {
+            background: linear-gradient(135deg, #00346f 0%, #004a99 50%, #abc7ff 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar (JSON Blueprint) -->
+<header class="w-full top-0 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline shadow-sm z-50 sticky transition-all duration-200 ease-in-out">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<!-- Brand -->
+<a class="font-display-lg text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight" href="#">KaamSetu</a>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary pb-1 font-body-md text-body-md hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">Find Services</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-body-md text-body-md hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">How it Works</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-body-md text-body-md hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">Verify Professional</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-body-md text-body-md hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">About Us</a>
+</nav>
+<!-- Actions -->
+<div class="hidden md:flex items-center gap-stack-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Login</a>
+<a class="font-label-md text-label-md bg-primary text-on-primary px-6 py-3 rounded-full hover:bg-primary-container transition-colors shadow-sm hover:shadow-md" href="#">Register as Pro</a>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex flex-col gap-stack-lg">
+<!-- Breadcrumbs -->
+<nav class="flex items-center text-sm font-label-md text-label-md text-on-surface-variant gap-2">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-bold">Find Services</span>
+</nav>
+<!-- Hero Search Section with Background -->
+<section class="relative rounded-2xl overflow-hidden shadow-sm border border-outline-variant">
+<div class="absolute inset-0 bg-cover bg-center opacity-30" data-alt="A modern, high-end interior of a well-lit living room and kitchen, showcasing clean surfaces and professional craftsmanship. The scene is bright and airy with soft natural lighting, conveying a sense of trust, reliability, and premium home service quality. The color palette features warm neutrals, crisp whites, and subtle hints of deep navy blue in the decor to match the brand identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAW39PtL3cbShNcq2aE7mRxk4wqiNRe2km6R15vEyogHB937evPAnM7vcXlez57yd4V_Rm4NY_EhTn5o65TGFTu4HliZPF-1M11rq56GyzXBnr-vBNJFWZ3J5_3teYOKrRY8dQiAcLWcoV_4ofJZG3q7qhCknjdjWB532T-cVpjwQYQBAvYr6MTpNjqIXXHA5_sff4Hs1LmrCvYNVs2RcVq70WcRAG9_r9r7ipQMP4u1npsYrrJVJ7K')"></div>
+<div class="relative z-10 p-margin-mobile md:p-margin-desktop flex flex-col gap-stack-md items-center text-center">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Find a trusted professional near you</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-4">Book verified experts for all your home and business needs with KaamSetu's reliable marketplace.</p>
+<!-- Search Bar Container -->
+<div class="w-full max-w-3xl glass-card rounded-full p-2 flex flex-col md:flex-row gap-2 shadow-[0_8px_24px_rgba(0,74,153,0.08)] border border-outline-variant">
+<!-- Location Selector -->
+<div class="flex-1 flex items-center bg-surface rounded-full md:rounded-l-full px-4 py-3 border border-transparent focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary mr-2">location_on</span>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface outline-none" placeholder="Your Location" type="text" value="Mumbai, Maharashtra"/>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">my_location</span>
+</div>
+<div class="hidden md:block w-px bg-outline-variant my-2"></div>
+<!-- Service Search -->
+<div class="flex-[2] flex items-center bg-surface rounded-full md:rounded-r-full px-4 py-3 border border-transparent focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary mr-2">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface outline-none" placeholder="Search for Electrician, Plumber, etc." type="text"/>
+</div>
+<!-- Search Button -->
+<button class="bg-secondary-container text-on-secondary-container hover:bg-secondary hover:text-on-secondary px-8 py-3 rounded-full font-label-md text-label-md transition-all shadow-sm">
+                        Search
+                    </button>
+</div>
+</div>
+</section>
+<!-- Main Content Grid Layout -->
+<div class="flex flex-col lg:flex-row gap-gutter items-start">
+<!-- Left Column: Services Grid -->
+<div class="flex-grow w-full">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Browse Categories</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-base md:gap-stack-md">
+<!-- Category Cards -->
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">electrical_services</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Electrician</span>
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary-fixed-dim rounded-bl-full -mr-8 -mt-8 opacity-0 group-hover:opacity-20 transition-opacity"></div>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">plumbing</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Plumber</span>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">carpenter</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Carpenter</span>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">format_paint</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Painter</span>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">cleaning_services</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Cleaner</span>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">directions_car</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Driver</span>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">content_cut</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Barber</span>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">spa</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Beautician</span>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">ac_unit</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">AC Repair</span>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">kitchen</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Appliance Repair</span>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">engineering</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Labour</span>
+</a>
+<a class="group bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:shadow-[0_8px_24px_rgba(0,74,153,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">agriculture</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface mt-2 group-hover:text-primary transition-colors">Farm Services</span>
+</a>
+</div>
+</div>
+<!-- Right Column: Setu AI Widget -->
+<aside class="w-full lg:w-80 lg:sticky lg:top-28">
+<div class="ai-gradient rounded-2xl p-[2px] shadow-lg overflow-hidden relative">
+<!-- Shimmer effect overlay -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full hover:animate-[shimmer_2s_infinite]"></div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 h-full flex flex-col items-center text-center relative z-10">
+<div class="w-16 h-16 rounded-full bg-primary-fixed mb-4 flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Not sure who to hire?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Describe your problem and Setu AI will recommend the right professional instantly.</p>
+<button class="w-full bg-primary text-on-primary py-3 px-6 rounded-full font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
+                            Ask Setu AI
+                        </button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer (JSON Blueprint) -->
+<footer class="w-full bottom-0 bg-inverse-surface dark:bg-surface-container-lowest mt-auto border-t border-outline-variant/20">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter max-w-container-max-width mx-auto">
+<div class="flex flex-col items-center md:items-start gap-stack-sm">
+<span class="font-display-lg text-headline-md text-on-primary dark:text-primary-fixed-dim">KaamSetu</span>
+<span class="font-caption text-caption text-inverse-on-surface dark:text-on-surface opacity-80">© 2024 KaamSetu Services Pvt Ltd. All rights reserved.</span>
+</div>
+<nav class="flex flex-wrap justify-center gap-stack-md font-caption text-caption text-surface-variant dark:text-outline-variant">
+<a class="hover:text-on-primary-container transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="hover:text-on-primary-container transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="hover:text-on-primary-container transition-colors opacity-80 hover:opacity-100" href="#">Help Center</a>
+<a class="hover:text-on-primary-container transition-colors opacity-80 hover:opacity-100" href="#">Contact Us</a>
+</nav>
+</div>
+</footer>
+<style>
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</body></html>

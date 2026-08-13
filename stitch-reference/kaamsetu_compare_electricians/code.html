@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Electricians near you - KaamSetu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d9d9e1",
+                        "tertiary-container": "#00582a",
+                        "on-tertiary-fixed-variant": "#005227",
+                        "background": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c21",
+                        "surface-container": "#ededf5",
+                        "on-primary-fixed-variant": "#00458f",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#fb7800",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-surface-variant": "#424751",
+                        "inverse-primary": "#abc7ff",
+                        "surface-container-high": "#e7e8ef",
+                        "primary-fixed": "#d7e2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2e3036",
+                        "surface-container-low": "#f3f3fa",
+                        "outline": "#737783",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#191c21",
+                        "on-secondary-fixed-variant": "#753400",
+                        "outline-variant": "#c2c6d3",
+                        "tertiary-fixed-dim": "#73dc90",
+                        "surface": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-primary-container": "#9bbdff",
+                        "surface-variant": "#e2e2e9",
+                        "on-secondary-container": "#592600",
+                        "surface-container-highest": "#e2e2e9",
+                        "tertiary": "#003e1c",
+                        "on-tertiary-fixed": "#00210c",
+                        "inverse-on-surface": "#f0f0f8",
+                        "on-secondary-fixed": "#321200",
+                        "primary": "#00346f",
+                        "primary-container": "#004a99",
+                        "on-tertiary-container": "#69d187",
+                        "tertiary-fixed": "#8ff9aa",
+                        "secondary-fixed-dim": "#ffb68b",
+                        "on-primary-fixed": "#001b3f",
+                        "surface-tint": "#255dad",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9f9ff",
+                        "secondary": "#994700",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "container-max-width": "1200px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "1.5", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline shadow-sm w-full top-0 z-50 sticky transition-all duration-200 ease-in-out">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex items-center gap-gutter">
+<a class="font-display-lg text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight" href="#">KaamSetu</a>
+<div class="hidden md:flex gap-stack-lg ml-8">
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary pb-1 font-body-md text-body-md hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">Find Services</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-body-md text-body-md hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">How it Works</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-body-md text-body-md hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">Verify Professional</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-body-md text-body-md hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" href="#">About Us</a>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="hidden md:block text-primary font-label-md text-label-md hover:text-secondary transition-colors">Login</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg hover:bg-primary-container transition-colors shadow-sm">Register as Pro</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Layout -->
+<div class="flex-grow max-w-container-max-width mx-auto w-full px-margin-desktop py-stack-lg flex flex-col md:flex-row gap-gutter">
+<!-- Filters Sidebar -->
+<aside class="w-full md:w-64 flex-shrink-0 flex flex-col gap-stack-md">
+<div class="bg-surface-container-lowest p-stack-md rounded-xl shadow-sm border border-outline-variant/30 sticky top-28">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined">tune</span> Filters
+                </h2>
+<!-- Availability -->
+<div class="mb-stack-lg">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-2">Availability</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded border-outline text-primary focus:ring-primary rounded-sm h-4 w-4" type="checkbox"/>
+<span class="font-body-md text-body-md">Available Now</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-primary rounded-sm h-4 w-4" type="checkbox"/>
+<span class="font-body-md text-body-md">Scheduled</span>
+</label>
+</div>
+</div>
+<!-- Distance -->
+<div class="mb-stack-lg">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-2">Distance</h3>
+<div class="flex gap-2 flex-wrap">
+<button class="px-3 py-1 bg-primary text-on-primary rounded-full font-caption text-caption border border-primary">Any</button>
+<button class="px-3 py-1 bg-surface-container hover:bg-surface-variant text-on-surface-variant rounded-full font-caption text-caption border border-outline-variant transition-colors">1km</button>
+<button class="px-3 py-1 bg-surface-container hover:bg-surface-variant text-on-surface-variant rounded-full font-caption text-caption border border-outline-variant transition-colors">5km</button>
+<button class="px-3 py-1 bg-surface-container hover:bg-surface-variant text-on-surface-variant rounded-full font-caption text-caption border border-outline-variant transition-colors">10km+</button>
+</div>
+</div>
+<!-- Rating -->
+<div class="mb-stack-lg">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-2">Rating</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="border-outline text-primary focus:ring-primary h-4 w-4" name="rating" type="radio"/>
+<span class="font-body-md text-body-md flex items-center"><span class="material-symbols-outlined text-secondary-container text-sm mr-1" style="font-variation-settings: 'FILL' 1;">star</span> 4.5 &amp; Above</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="border-outline text-primary focus:ring-primary h-4 w-4" name="rating" type="radio"/>
+<span class="font-body-md text-body-md flex items-center"><span class="material-symbols-outlined text-secondary-container text-sm mr-1" style="font-variation-settings: 'FILL' 1;">star</span> 4.0 &amp; Above</span>
+</label>
+</div>
+</div>
+<!-- Visit Fee -->
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-2">Visit Fee Range</h3>
+<input class="w-full accent-primary" max="500" min="50" type="range" value="200"/>
+<div class="flex justify-between font-caption text-caption text-on-surface-variant mt-1">
+<span>₹50</span>
+<span>₹500+</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-grow">
+<header class="mb-stack-lg flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-outline-variant/30 pb-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-1">Electricians near you</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Showing 24 available professionals in your area.</p>
+</div>
+<div class="flex gap-2 items-center">
+<span class="font-label-md text-label-md text-on-surface-variant">Sort by:</span>
+<select class="bg-surface-container-lowest border-outline-variant rounded-lg font-body-md text-body-md py-2 px-3 focus:ring-primary focus:border-primary">
+<option>Recommended</option>
+<option>Rating (High to Low)</option>
+<option>Distance (Nearest)</option>
+<option>Price (Low to High)</option>
+</select>
+</div>
+</header>
+<!-- Worker Cards Grid -->
+<div class="grid grid-cols-1 gap-stack-lg">
+<!-- Card 1 (Recommended) -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_8px_24px_rgba(0,74,153,0.06)] border border-primary/20 hover:shadow-[0_12px_32px_rgba(0,74,153,0.1)] transition-shadow duration-300 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary-container"></div>
+<div class="flex flex-col md:flex-row gap-gutter">
+<!-- Profile Image -->
+<div class="relative flex-shrink-0 w-full md:w-48 h-48 rounded-lg overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Portrait of an Indian electrician wearing a professional blue uniform. High quality lighting, looking confident and reliable. Bright modern background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8hPGzYe7tvzA1UrRYgcDx1W55SM-eNBvwHJ5cCH_4jQ95OgwH8JqAydr0GfyBbejI0SFlBbPm5ZhPVox5gcewjx-RSyzVK8ebkvuhsr1qmXOxyyXoWUvVdyt0EUxsmrfbKfnhbISl5PbBuPSZb25We9F78u1mKbG7oHWglMP6YkE3s3sZ0Svav9H4RZaOAeZDOvh5KUp8FPdwIIZGhX0CNnrSr_MrEE187E1EdSdhLpPDRk7RHk5e"/>
+<div class="absolute top-2 left-2 bg-tertiary-container/90 backdrop-blur-sm text-on-tertiary font-label-md text-label-md px-2 py-1 rounded-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Available Now
+                            </div>
+</div>
+<!-- Info -->
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="inline-flex items-center gap-1 bg-primary-container/10 text-primary-container px-2 py-0.5 rounded-full font-caption text-caption mb-2 border border-primary-container/20">
+<span class="material-symbols-outlined text-[12px]">verified</span> Setu AI Recommended
+                                        </div>
+<h2 class="font-title-lg text-title-lg text-primary">Ramesh Kumar</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> HSR Layout (1.2km away)
+                                        </p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-3 py-1.5 rounded-lg border border-outline-variant/50">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-title-lg text-title-lg">4.9</span>
+<span class="font-caption text-caption text-on-surface-variant">(120+ jobs)</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-4 mt-3">
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant rounded font-caption text-caption border border-outline-variant/30">Wiring</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant rounded font-caption text-caption border border-outline-variant/30">Appliance Repair</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant rounded font-caption text-caption border border-outline-variant/30">Panel Upgrade</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row justify-between items-center pt-4 border-t border-outline-variant/30 mt-auto">
+<div class="mb-4 sm:mb-0 text-center sm:text-left">
+<span class="font-caption text-caption text-on-surface-variant block">Visit Fee</span>
+<span class="font-title-lg text-title-lg text-on-surface">₹150</span>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<label class="flex items-center gap-2 cursor-pointer font-label-md text-label-md text-on-surface-variant mr-2">
+<input class="rounded border-outline text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+                                        Compare
+                                    </label>
+<button class="px-4 py-2 bg-surface-container hover:bg-surface-variant text-primary font-label-md text-label-md rounded-lg transition-colors border border-primary/20 flex-1 sm:flex-auto">View Profile</button>
+<button class="px-6 py-2 bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-lg hover:bg-[#e66d00] transition-colors shadow-sm flex-1 sm:flex-auto">Book Now</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_4px_16px_rgba(0,74,153,0.04)] border border-outline-variant/30 hover:shadow-[0_8px_24px_rgba(0,74,153,0.08)] transition-shadow duration-300 relative group">
+<div class="flex flex-col md:flex-row gap-gutter">
+<!-- Profile Image -->
+<div class="relative flex-shrink-0 w-full md:w-48 h-48 rounded-lg overflow-hidden border border-outline-variant/20 bg-surface-variant">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Portrait of an experienced Indian electrician looking friendly. Professional lighting. Modern background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXUMZ7C4GrCv1pJMKgmCKxdbWomeQ4MALtbHBirTRgfNrvLkXffKh7t3-rfM1MECZlmYsBHpJVl8iQO83P18gVwpaC8t678WNFNbQ2I5GZ2tzRa21PUBuev5_1RQ1aBLxiLNMBUDXBgVaNXRJ09VM0JT4Sj36TNj6tFGHummmL06xchnQyO8KhitYd0Ge5rhNIn0uDETX0GbIu0aciB7QMmobDXh3G4pAR5JUvyK49PoR-fzurq_Z5"/>
+</div>
+<!-- Info -->
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface mt-1">Sunil V.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Koramangala (3.5km away)
+                                        </p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-3 py-1.5 rounded-lg border border-outline-variant/50">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-title-lg text-title-lg">4.7</span>
+<span class="font-caption text-caption text-on-surface-variant">(85 jobs)</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-4 mt-3">
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant rounded font-caption text-caption border border-outline-variant/30">Inverter Setup</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant rounded font-caption text-caption border border-outline-variant/30">General Repairs</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row justify-between items-center pt-4 border-t border-outline-variant/30 mt-auto">
+<div class="mb-4 sm:mb-0 text-center sm:text-left">
+<span class="font-caption text-caption text-on-surface-variant block">Visit Fee</span>
+<span class="font-title-lg text-title-lg text-on-surface">₹200</span>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<label class="flex items-center gap-2 cursor-pointer font-label-md text-label-md text-on-surface-variant mr-2">
+<input class="rounded border-outline text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+                                        Compare
+                                    </label>
+<button class="px-4 py-2 bg-surface-container hover:bg-surface-variant text-primary font-label-md text-label-md rounded-lg transition-colors border border-outline-variant/50 flex-1 sm:flex-auto">View Profile</button>
+<button class="px-6 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary-container transition-colors shadow-sm flex-1 sm:flex-auto">Book Now</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Compare Action Bar (Hidden by default, shows when items selected) -->
+<div class="fixed bottom-0 left-0 right-0 bg-surface-container-lowest border-t border-outline-variant p-4 shadow-[0_-4px_16px_rgba(0,0,0,0.05)] transform translate-y-full transition-transform duration-300 z-40" id="compareBar">
+<div class="max-w-container-max-width mx-auto flex justify-between items-center px-margin-desktop">
+<div class="font-body-md text-body-md text-on-surface">
+<span class="font-bold text-primary">2</span> professionals selected for comparison
+                    </div>
+<div class="flex gap-4">
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-on-surface" onclick="document.getElementById('compareBar').classList.add('translate-y-full')">Clear</button>
+<button class="px-6 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary-container transition-colors shadow-sm">Compare Now</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-inverse-surface dark:bg-surface-container-lowest w-full bottom-0 mt-auto">
+<div class="w-full py-stack-lg px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter max-w-container-max-width mx-auto">
+<div class="font-display-lg text-headline-md text-on-primary dark:text-primary-fixed-dim">KaamSetu</div>
+<div class="font-caption text-caption text-surface-variant dark:text-outline-variant">© 2024 KaamSetu Services Pvt Ltd. All rights reserved.</div>
+<div class="flex gap-4">
+<a class="font-caption text-caption text-surface-variant dark:text-outline-variant hover:text-on-primary-container transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-surface-variant dark:text-outline-variant hover:text-on-primary-container transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-surface-variant dark:text-outline-variant hover:text-on-primary-container transition-colors opacity-80 hover:opacity-100" href="#">Help Center</a>
+<a class="font-caption text-caption text-surface-variant dark:text-outline-variant hover:text-on-primary-container transition-colors opacity-80 hover:opacity-100" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple logic to show compare bar for demonstration
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const compareBar = document.getElementById('compareBar');
+        
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                const checkedCount = document.querySelectorAll('main input[type="checkbox"]:checked').length;
+                if(checkedCount > 0) {
+                    compareBar.classList.remove('translate-y-full');
+                    compareBar.querySelector('.font-bold').textContent = checkedCount;
+                } else {
+                    compareBar.classList.add('translate-y-full');
+                }
+            });
+        });
+    </script>
+</body></html>

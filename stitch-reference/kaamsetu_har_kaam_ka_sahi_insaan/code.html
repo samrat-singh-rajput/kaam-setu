@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KaamSetu - Har Kaam Ka Sahi Insaan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c2c6d3",
+                    "inverse-on-surface": "#f0f0f8",
+                    "surface-bright": "#f9f9ff",
+                    "tertiary-container": "#00582a",
+                    "surface-variant": "#e2e2e9",
+                    "primary-container": "#004a99",
+                    "surface-tint": "#255dad",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#73dc90",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-surface-variant": "#424751",
+                    "tertiary-fixed": "#8ff9aa",
+                    "inverse-surface": "#2e3036",
+                    "on-tertiary-fixed": "#00210c",
+                    "tertiary": "#003e1c",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#753400",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#9bbdff",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#191c21",
+                    "on-tertiary-container": "#69d187",
+                    "surface-dim": "#d9d9e1",
+                    "outline": "#737783",
+                    "primary-fixed-dim": "#abc7ff",
+                    "primary": "#00346f",
+                    "error": "#ba1a1a",
+                    "background": "#f9f9ff",
+                    "secondary-container": "#fb7800",
+                    "secondary": "#994700",
+                    "inverse-primary": "#abc7ff",
+                    "on-primary-fixed-variant": "#00458f",
+                    "secondary-fixed-dim": "#ffb68b",
+                    "on-secondary-container": "#592600",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#321200",
+                    "surface-container-highest": "#e2e2e9",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#005227",
+                    "surface-container": "#ededf5",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f3f3fa",
+                    "surface-container-high": "#e7e8ef",
+                    "on-surface": "#191c21",
+                    "surface": "#f9f9ff",
+                    "primary-fixed": "#d7e2ff",
+                    "on-primary-fixed": "#001b3f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "stack-lg": "32px",
+                    "margin-mobile": "16px",
+                    "stack-md": "16px",
+                    "gutter": "24px",
+                    "container-max-width": "1200px",
+                    "base": "8px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "caption": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "title-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "title-lg": ["20px", {"lineHeight": "1.5", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}]
+            },
+            "boxShadow": {
+                "premium": "0 8px 24px rgba(0, 74, 153, 0.06)",
+                "premium-hover": "0 12px 32px rgba(0, 74, 153, 0.12)"
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00346f, #fb7800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 shadow-sm bg-surface w-full">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max-width mx-auto h-20">
+<!-- Brand Logo -->
+<div class="flex items-center gap-2">
+<img alt="KaamSetu Logo" class="h-10 w-10 object-contain rounded-full shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCZJ3RqMTkYGWO3mn8WTMNUKR7GKs6FibZPT2V0kZ8BD-0Hsn3EvPatvhYnAWjYLNISPTdPxzovinA9_CqS91WckkmqBoYcC51vX4cUL7Z2Y1h5_OdefTqrsBCYxxF3E2C-mzF4wCzmDLCndflAJZYZFLFjaUwk_zahO4ON6_-_SJ466rrXVSYqRjS5XXb5uJdLh5BQnplQPaQUTeDDu0k8fqeMU7BV-UxSHUJtrr-GYx5sGtGwUIN7NSXuoE5Q5o0ug"/>
+<span class="font-display-lg text-title-lg md:text-headline-md font-extrabold text-primary tracking-tight">KaamSetu</span>
+</div>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Find Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Post a Job</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">How It Works</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<a class="hidden lg:block text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" href="#">Become a Worker</a>
+<a class="hidden md:block text-primary hover:bg-surface-container font-label-md text-label-md px-4 py-2 rounded-lg transition-colors" href="#">Login/Sign Up</a>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg shadow-premium hover:bg-primary-container transition-all">Find a Worker</button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-24 pb-32 px-margin-mobile md:px-margin-desktop overflow-hidden">
+<!-- Background Decoration -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+<div class="absolute top-[-10%] right-[-5%] w-[50%] h-[50%] bg-primary-fixed-dim/20 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-secondary-fixed/30 rounded-full blur-[100px]"></div>
+</div>
+<div class="max-w-container-max-width mx-auto flex flex-col lg:flex-row items-center gap-12">
+<!-- Hero Content -->
+<div class="flex-1 text-center lg:text-left z-10">
+<div class="inline-flex items-center gap-2 bg-surface-container-high text-primary px-3 py-1.5 rounded-full mb-6 border border-outline-variant/30">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-md text-label-md">Powered by Setu AI</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-5xl lg:text-6xl text-primary mb-6 leading-tight">
+                        Har Kaam Ka <br class="hidden lg:block"/>
+<span class="text-secondary-container">Sahi Insaan</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto lg:mx-0">
+                        Find trusted local workers and services near you, compare options, and get your work done with confidence.
+                    </p>
+<!-- Smart Search Box -->
+<div class="bg-surface-container-lowest p-2 md:p-3 rounded-xl shadow-premium border border-outline-variant/20 max-w-3xl mx-auto lg:mx-0 flex flex-col md:flex-row gap-2 relative z-20">
+<div class="flex-1 flex items-center bg-surface-container-low rounded-lg px-4 py-3 border border-transparent focus-within:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-outline mr-3" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none w-full font-body-md text-on-surface placeholder:text-outline-variant focus:ring-0" placeholder="What work do you need help with?" type="text"/>
+<button aria-label="Voice Search" class="text-primary hover:text-primary-container p-1 rounded-full transition-colors ml-2">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+</div>
+<div class="hidden md:flex w-1/3 items-center bg-surface-container-low rounded-lg px-4 py-3 border border-transparent focus-within:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-outline mr-2" data-icon="location_on">location_on</span>
+<input class="bg-transparent border-none outline-none w-full font-body-md text-on-surface placeholder:text-outline-variant focus:ring-0 text-sm" placeholder="Location" type="text"/>
+</div>
+<button class="bg-secondary-container text-on-primary font-label-md text-label-md px-6 py-3 md:py-0 rounded-lg shadow-sm hover:bg-secondary transition-all w-full md:w-auto flex-shrink-0">
+                            Search
+                        </button>
+</div>
+<div class="mt-6 flex items-center justify-center lg:justify-start gap-4 text-sm text-on-surface-variant font-body-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-tertiary-container text-base" data-icon="verified">verified</span> Verified Workers</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-tertiary-container text-base" data-icon="shield">shield</span> Secure Payments</span>
+</div>
+</div>
+<!-- Hero Visual -->
+<div class="flex-1 relative w-full max-w-lg lg:max-w-none z-10">
+<div class="relative w-full aspect-square rounded-2xl overflow-hidden shadow-premium group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A professional and modern photograph of a diverse group of Indian service workers in clean uniforms (electrician, plumber, cleaner) standing together confidently in a bright, modern setting. Warm natural lighting, high resolution, conveying trust and reliability. Corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_w9h592CoEDRTtrD2k1hDkCPcWeybYkvqoVbAqNRm8q3JAOSeot6Eg_Hl3BHpDem7kKik19zfgV01fx5xys4QlJiJ69l4iXj2rNpd2YyKazi_1NtOyE7B2igmSenDtmse0KN8ZNtLQiWsTlh5P9fNeiDjsX7bIMx-3UDUmELAJNO0C8lNMcUrPlnt0tMwdU_0RcXvUhK6eDUL8d8FoB5uJP4rBWEPwRBa1J0eU2nzDXKj3QG87WG_"/>
+<!-- Floating Badges -->
+<div class="absolute top-8 left-[-1rem] glass-card px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 animate-[bounce_4s_infinite]">
+<div class="w-10 h-10 bg-tertiary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="star" data-weight="fill">star</span>
+</div>
+<div>
+<p class="font-label-md text-xs text-on-surface-variant">Top Rated</p>
+<p class="font-title-lg text-sm text-on-surface font-bold">4.9/5 Average</p>
+</div>
+</div>
+<div class="absolute bottom-12 right-[-1rem] glass-card px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 animate-[bounce_5s_infinite_reverse]">
+<div class="w-10 h-10 bg-secondary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="font-label-md text-xs text-on-surface-variant">Fast Response</p>
+<p class="font-title-lg text-sm text-on-surface font-bold">Under 30 mins</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-inverse-surface mt-stack-lg w-full">
+<div class="w-full py-12 px-margin-desktop max-w-container-max-width mx-auto flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-title-lg text-title-lg font-bold text-inverse-on-surface">KaamSetu</span>
+<p class="font-caption text-caption text-surface-variant">© 2024 KaamSetu. Bridging Skills and Needs.</p>
+</div>
+<nav class="flex flex-wrap justify-center md:justify-end gap-6 font-body-md text-body-md">
+<a class="text-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">About Us</a>
+<a class="text-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Privacy Policy</a>
+<a class="text-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Terms of Service</a>
+<a class="text-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Help Center</a>
+<a class="text-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Contact Us</a>
+</nav>
+</div>
+</footer>
+</body></html>
